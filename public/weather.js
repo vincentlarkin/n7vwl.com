@@ -1,4 +1,4 @@
-export const STATIONS = ['KSHV', 'KMLU', 'KAEX'];
+export const STATIONS = ['KSHV', 'KDAL', 'KLIT'];
 export function numeric(value) { return typeof value === 'number' && Number.isFinite(value) ? value : null; }
 export function observation(data, station) {
   const p = data?.properties;
