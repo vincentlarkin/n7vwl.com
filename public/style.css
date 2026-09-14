@@ -51,6 +51,7 @@ em { color: var(--blue); font-style: normal; }
 .hero-actions .license i { color: var(--yellow); font-style: normal; font-size: 17px; vertical-align: -1px; }
 .station-art { border: 1px solid var(--line); background: var(--soft); }
 .station-art svg { display: block; width: 100%; height: auto; }
+.profile-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .art-caption { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; background: var(--soft); color: var(--blue); font: 9px var(--mono); font-weight: 700; letter-spacing: .5px; }
 .art-caption .dot { width: 5px; height: 5px; margin-right: 4px; }
 
