@@ -77,3 +77,21 @@ test('parses NOAA G/R/S scales and computes HF band outlook', () => {
   assert.equal(isSolarStale('2026-12-13T20:00:00.000Z', Date.parse('2026-12-14T02:00:00Z')), false);
   assert.equal(isSolarStale('2026-12-13T00:00:00.000Z', Date.parse('2026-12-14T02:00:00Z')), true);
 });
+
+test('tones flag good, fair and poor readings and the bands get one verdict', async () => {
+  const { sfiTone, kpTone, aTone, scaleTone, bandTone, overallOutlook, meterPercent } = await import('../public/solar.js');
+  assert.deepEqual([sfiTone(160), sfiTone(105), sfiTone(75), sfiTone(null)], ['good', 'fair', 'poor', null]);
+  assert.deepEqual([kpTone(2.7), kpTone(4), kpTone(5.3), kpTone(null)], ['good', 'fair', 'poor', null]);
+  assert.deepEqual([aTone(5), aTone(12), aTone(56)], ['good', 'fair', 'poor']);
+  assert.deepEqual([scaleTone(0), scaleTone(2), scaleTone(3)], ['good', 'fair', 'poor']);
+  assert.equal(bandTone('—'), null);
+
+  assert.equal(overallOutlook(bandConditions({ sfi: 105, kp: 2.7, rLevel: 0 })), 'Good');
+  assert.equal(overallOutlook(bandConditions({ sfi: 80, kp: 4.3, rLevel: 0 })), 'Fair');
+  assert.equal(overallOutlook(bandConditions({ sfi: 160, kp: 6.0, rLevel: 0 })), 'Poor');
+  assert.equal(overallOutlook(bandConditions({ sfi: null, kp: null })), null);
+
+  assert.equal(meterPercent(140, 60, 220), 50);
+  assert.equal(meterPercent(400, 60, 220), 100);
+  assert.equal(meterPercent(null, 0, 50), 0);
+});

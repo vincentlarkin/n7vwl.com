@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#001478">
-  <meta name="description" content="N7VWL — Vincent Larkin's amateur radio station in Northwest Louisiana (EM32). Equipment, regional NWS weather, and live NOAA solar and HF propagation.">
+  <meta name="description" content="N7VWL — Vincent Larkin's amateur radio station in Northwest Louisiana (EM32). Equipment, shortwave receivers, regional NWS weather and forecasts, and live NOAA space weather.">
   <meta property="og:title" content="N7VWL · Vincent Larkin">
-  <meta property="og:description" content="Amateur radio station N7VWL in Northwest Louisiana (EM32). Equipment, regional NWS weather, and NOAA solar/HF propagation.">
+  <meta property="og:description" content="Amateur radio station N7VWL in Northwest Louisiana (EM32). Equipment, regional NWS weather and forecasts, and NOAA space weather.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://n7vwl.com/">
   <meta property="og:image" content="https://n7vwl.com/og.png">
@@ -14,12 +14,12 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="N7VWL · Vincent Larkin">
-  <meta name="twitter:description" content="Amateur radio station N7VWL in Northwest Louisiana (EM32). Equipment, regional NWS weather, and NOAA solar/HF propagation.">
+  <meta name="twitter:description" content="Amateur radio station N7VWL in Northwest Louisiana (EM32). Equipment, regional NWS weather and forecasts, and NOAA space weather.">
   <meta name="twitter:image" content="https://n7vwl.com/og.png">
   <link rel="canonical" href="https://n7vwl.com/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css?v=5">
-  <script src="/app.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="/style.css?v=6">
+  <script src="/app.js?v=3" type="module"></script>
   <title>N7VWL · Vincent Larkin · Amateur Radio</title>
 </head>
 <body>
@@ -27,7 +27,7 @@
 <div class="page">
   <header class="masthead">
     <a class="brand" href="#" aria-label="N7VWL home"><span class="brand-symbol" aria-hidden="true">⌁</span> N7VWL<span class="brand-label">AMATEUR RADIO STATION</span></a>
-    <nav aria-label="Main navigation"><a href="#station">Station</a><a href="#conditions">Conditions</a><a href="https://www.qrz.com/db/N7VWL" target="_blank" rel="noopener noreferrer">QRZ <span aria-hidden="true">↗</span></a></nav>
+    <nav aria-label="Main navigation"><a href="#station">Station</a><a href="#shortwave">Shortwave</a><a href="#conditions">Conditions</a><a href="https://www.qrz.com/db/N7VWL" target="_blank" rel="noopener noreferrer">QRZ <span aria-hidden="true">↗</span></a></nav>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
@@ -35,7 +35,7 @@
         <div class="eyebrow"><span class="dot"></span> AMATEUR RADIO STATION</div>
         <h1 id="hero-heading">N7VWL</h1>
         <p class="hero-intro">Vincent Larkin · Northwest Louisiana · Grid EM32.</p>
-        <div class="hero-actions"><a class="button" href="https://www.qrz.com/db/N7VWL" target="_blank" rel="noopener noreferrer">View QRZ profile <span aria-hidden="true">↗</span></a><span class="license"><i aria-hidden="true">◈</i> FCC TECHNICIAN CLASS · NEXT: GENERAL</span></div>
+        <div class="hero-actions"><a class="button" href="https://www.qrz.com/db/N7VWL" target="_blank" rel="noopener noreferrer">View QRZ profile <span aria-hidden="true">↗</span></a><span class="license"><i aria-hidden="true">◈</i> FCC TECHNICIAN CLASS</span></div>
       </div>
       <div class="station-art profile-photo">
         <img src="/images/digital-passport.jpg" alt="Vincent Larkin, amateur radio operator N7VWL" width="600" height="600" fetchpriority="high">
@@ -45,27 +45,30 @@
     <div class="station-strip" aria-label="Station details"><span><b>CALLSIGN</b> N7VWL</span><span><b>GRID</b> EM32</span><span><b>LOCATION</b> NW LOUISIANA</span><span><b>FOCUS</b> VHF / UHF · DMR · SDR</span><span><b>LOCAL</b> <time id="local-clock">--:--:--</time></span><span><b>UTC</b> <time id="utc-clock">--:--:--</time></span></div>
     <section class="about section" aria-labelledby="about-heading">
       <div class="section-label"><span class="index">01 / OPERATOR</span><h2 id="about-heading">Vincent Larkin<br>· N7VWL</h2></div>
-      <div class="about-copy"><p>Amateur radio operator in Northwest Louisiana (EM32). I operate VHF/UHF, DMR, repeaters, simplex, SDR, and shortwave.</p><p>Studying for General Class to add HF and digital modes.</p><div class="signature">73, Vincent <span>— N7VWL</span></div></div>
+      <div class="about-copy"><p>Amateur radio operator in Northwest Louisiana (EM32). I operate VHF/UHF, DMR, repeaters, simplex, SDR, and shortwave.</p><div class="signature">73, Vincent <span>— N7VWL</span></div></div>
     </section>
     <section id="conditions" class="weather-section" aria-labelledby="weather-heading">
       <div class="weather-heading"><div><span class="index">02 / CURRENT CONDITIONS</span><h2 id="weather-heading">Regional weather &amp; propagation.</h2></div><div class="weather-controls"><span id="weather-state" role="status">Fetching observations</span><button id="units" type="button" aria-label="Switch weather to Celsius">°F <span>/ °C</span></button><button id="refresh" type="button" aria-label="Refresh weather and solar conditions">↻</button></div></div>
       <div class="weather-grid" id="weather-grid">
-        <article class="weather-card" data-station="KSHV"><div class="city-line"><h3>Shreveport</h3><span>NW LOUISIANA</span></div><p class="weather-temp">—<span>°F</span></p><p class="weather-desc">Loading latest observation…</p><div class="weather-details"><span>WIND <b>—</b></span><span>HUMIDITY <b>—</b></span></div><p class="weather-time">NWS · KSHV</p></article>
-        <article class="weather-card" data-station="KDAL"><div class="city-line"><h3>Dallas</h3><span>NORTH TEXAS</span></div><p class="weather-temp">—<span>°F</span></p><p class="weather-desc">Loading latest observation…</p><div class="weather-details"><span>WIND <b>—</b></span><span>HUMIDITY <b>—</b></span></div><p class="weather-time">NWS · KDAL</p></article>
-        <article class="weather-card" data-station="KLIT"><div class="city-line"><h3>Little Rock</h3><span>CENTRAL ARKANSAS</span></div><p class="weather-temp">—<span>°F</span></p><p class="weather-desc">Loading latest observation…</p><div class="weather-details"><span>WIND <b>—</b></span><span>HUMIDITY <b>—</b></span></div><p class="weather-time">NWS · KLIT</p></article>
+        <article class="weather-card" data-station="KSHV"><div class="city-line"><h3>Shreveport</h3><span>NW LOUISIANA</span></div><div class="weather-now"><span class="weather-icon" aria-hidden="true"></span><p class="weather-temp">—<span>°F</span></p></div><p class="weather-desc">Loading latest observation…</p><div class="weather-details"><span>WIND <b>—</b></span><span>HUMIDITY <b>—</b></span></div><ol class="forecast" aria-label="3-day forecast" hidden></ol><p class="weather-time">NWS · KSHV</p></article>
+        <article class="weather-card" data-station="KDAL"><div class="city-line"><h3>Dallas</h3><span>NORTH TEXAS</span></div><div class="weather-now"><span class="weather-icon" aria-hidden="true"></span><p class="weather-temp">—<span>°F</span></p></div><p class="weather-desc">Loading latest observation…</p><div class="weather-details"><span>WIND <b>—</b></span><span>HUMIDITY <b>—</b></span></div><ol class="forecast" aria-label="3-day forecast" hidden></ol><p class="weather-time">NWS · KDAL</p></article>
+        <article class="weather-card" data-station="KLIT"><div class="city-line"><h3>Little Rock</h3><span>CENTRAL ARKANSAS</span></div><div class="weather-now"><span class="weather-icon" aria-hidden="true"></span><p class="weather-temp">—<span>°F</span></p></div><p class="weather-desc">Loading latest observation…</p><div class="weather-details"><span>WIND <b>—</b></span><span>HUMIDITY <b>—</b></span></div><ol class="forecast" aria-label="3-day forecast" hidden></ol><p class="weather-time">NWS · KLIT</p></article>
       </div>
-      <div class="weather-footer"><span>NWS airport observations · updates every 10 min</span><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NWS ↗</a></div>
+      <div class="weather-footer"><span>NWS observations every 10 min · 3-day NWS forecast hourly</span><a href="https://www.weather.gov/" target="_blank" rel="noopener noreferrer">NWS ↗</a></div>
 
       <div class="solar-block" id="solar-block" aria-labelledby="solar-heading">
-        <div class="solar-head"><h3 id="solar-heading">Solar &amp; HF propagation</h3><span id="solar-state" role="status">Fetching NOAA indices</span></div>
-        <div class="solar-grid">
-          <div class="solar-cell"><span class="solar-label">SOLAR FLUX · SFI</span><p class="solar-val"><span id="solar-sfi">—</span><small>sfu</small></p><p class="solar-sub" id="solar-sfi-note">10.7 cm flux</p></div>
-          <div class="solar-cell"><span class="solar-label">PLANETARY · Kp</span><p class="solar-val"><span id="solar-kp">—</span></p><p class="solar-sub" id="solar-kp-note">3-hour index</p></div>
-          <div class="solar-cell"><span class="solar-label">PLANETARY · A</span><p class="solar-val"><span id="solar-a">—</span></p><p class="solar-sub" id="solar-a-note">Running index</p></div>
-          <div class="solar-cell"><span class="solar-label">NOAA SCALES</span><p class="solar-scales" id="solar-scales"><span class="scale-chip" data-scale="g">G—</span><span class="scale-chip" data-scale="r">R—</span><span class="scale-chip" data-scale="s">S—</span></p><p class="solar-sub" id="solar-scale-note">Geomagnetic · radio · radiation</p></div>
+        <div class="solar-head">
+          <div><span class="solar-kicker">NOAA SPACE WEATHER · LIVE</span><h3 id="solar-heading">Solar &amp; propagation</h3></div>
+          <div class="solar-verdict" id="solar-verdict"><span>BAND CONDITIONS</span><b id="solar-verdict-text">—</b></div>
         </div>
-        <div class="solar-bands" aria-label="HF band outlook">
-          <span class="solar-bands-label">HF OUTLOOK</span>
+        <div class="solar-grid">
+          <div class="solar-cell" id="cell-sfi"><span class="solar-label">SOLAR FLUX · SFI</span><p class="solar-val"><span id="solar-sfi">—</span><small>sfu</small></p><div class="meter" aria-hidden="true"><i id="meter-sfi"></i></div><p class="solar-sub"><b id="solar-sfi-word"></b> 10.7 cm flux</p></div>
+          <div class="solar-cell" id="cell-kp"><span class="solar-label">PLANETARY · Kp</span><p class="solar-val"><span id="solar-kp">—</span><small>/ 9</small></p><div class="kp-meter" id="meter-kp" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="solar-sub"><b id="solar-kp-word"></b> 3-hour index</p></div>
+          <div class="solar-cell" id="cell-a"><span class="solar-label">PLANETARY · A</span><p class="solar-val"><span id="solar-a">—</span></p><div class="meter" aria-hidden="true"><i id="meter-a"></i></div><p class="solar-sub"><b id="solar-a-word"></b> running index</p></div>
+          <div class="solar-cell" id="cell-scales"><span class="solar-label">NOAA SCALES</span><p class="solar-scales" id="solar-scales"><span class="scale-chip" data-scale="g">G—</span><span class="scale-chip" data-scale="r">R—</span><span class="scale-chip" data-scale="s">S—</span></p><p class="solar-sub" id="solar-scale-note">Geomagnetic · radio · radiation</p></div>
+        </div>
+        <div class="solar-bands" aria-label="Band outlook">
+          <span class="solar-bands-label">BAND OUTLOOK</span>
           <div class="band-list" id="solar-bands">
             <span class="band-item"><b>80m–40m</b> <em class="band-state">—</em></span>
             <span class="band-item"><b>30m–20m</b> <em class="band-state">—</em></span>
@@ -73,7 +76,7 @@
             <span class="band-item"><b>12m–10m</b> <em class="band-state">—</em></span>
           </div>
         </div>
-        <div class="weather-footer"><span id="solar-time">NOAA SWPC · awaiting solar indices</span><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a></div>
+        <div class="solar-footer"><span id="solar-time">NOAA SWPC · awaiting solar indices</span><span id="solar-state" role="status">Fetching NOAA indices</span><a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener noreferrer">NOAA SWPC ↗</a></div>
       </div>
       <noscript><p>Live weather and solar propagation require JavaScript. Visit NWS or NOAA SWPC directly for current data.</p></noscript>
     </section>
@@ -85,13 +88,17 @@
         <article class="equipment-card"><div class="equipment-meta"><span>03 / HANDHELD</span><span class="equipment-icon" aria-hidden="true">▥</span></div><h3>Quansheng<br>UV-K5 Series</h3><p>VHF / UHF · scanning and experimentation</p></article>
         <article class="equipment-card"><div class="equipment-meta"><span>04 / SDR</span><span class="equipment-icon" aria-hidden="true">⌁</span></div><h3>Nooelec<br>NESDR SMArt v5</h3><p>RTL-SDR receiver · spectrum monitoring and decoding</p></article>
         <article class="equipment-card"><div class="equipment-meta"><span>05 / DIGITAL</span><span class="equipment-icon" aria-hidden="true">⌘</span></div><h3>MMDVM<br>Hotspot</h3><p>DMR · BrandMeister network</p></article>
-        <article class="equipment-card"><div class="equipment-meta"><span>06 / SHORTWAVE</span><span class="equipment-icon" aria-hidden="true">◌</span></div><h3>Tecsun<br>PL-380</h3><p>Portable shortwave receiver</p></article>
-        <article class="equipment-card"><div class="equipment-meta"><span>07 / SHORTWAVE</span><span class="equipment-icon" aria-hidden="true">◌</span></div><h3>Tecsun<br>PL-368</h3><p>Portable shortwave receiver</p></article>
-        <article class="equipment-card next-equipment"><div class="equipment-meta"><span>08 / NEXT</span><span class="equipment-icon" aria-hidden="true">↗</span></div><h3>HF Station</h3><p>Planned for General Class</p></article>
       </div>
     </section>
-    <section class="interests section" aria-labelledby="interests-heading"><div><span class="index">04 / OPERATING INTERESTS</span><h2 id="interests-heading">Operating interests.</h2></div><div class="topics"><span>VHF / UHF</span><span>DMR</span><span>Simplex</span><span>Repeaters</span><span>SDR</span><span>Digital modes</span><span>Antennas</span><span>RF</span><span>Shortwave</span></div></section>
-    <section class="next-chapter" aria-labelledby="next-heading"><div class="next-marker" aria-hidden="true">↗</div><div><span class="index">05 / CURRENTLY STUDYING</span><h2 id="next-heading">General Class Amateur Radio License</h2><p>Working toward expanded HF privileges and digital modes.</p></div><span class="study-stamp">NEXT<br><b>GENERAL</b></span></section>
+    <section id="shortwave" class="shortwave-section section" aria-labelledby="shortwave-heading">
+      <div class="section-top"><div><span class="index">04 / SHORTWAVE</span><h2 id="shortwave-heading">Shortwave receivers.</h2></div><p>World-band listening · SWL</p></div>
+      <div class="sw-dial" aria-hidden="true"><span>49m</span><span>41m</span><span>31m</span><span>25m</span><span>22m</span><span>19m</span><span>16m</span><span>13m</span><i class="sw-needle"></i></div>
+      <div class="sw-grid">
+        <article class="sw-card"><div class="equipment-meta"><span>SW / 01</span><span class="equipment-icon" aria-hidden="true">◌</span></div><h3>Tecsun<br>PL-380</h3><p>Pocket DSP world-band receiver</p><ul class="sw-modes" aria-label="Bands"><li>FM</li><li>LW</li><li>MW</li><li>SW</li></ul></article>
+        <article class="sw-card"><div class="equipment-meta"><span>SW / 02</span><span class="equipment-icon" aria-hidden="true">◌</span></div><h3>Tecsun<br>PL-368</h3><p>Portable DSP world-band receiver with SSB</p><ul class="sw-modes" aria-label="Bands and modes"><li>FM</li><li>LW</li><li>MW</li><li>SW</li><li>SSB</li></ul></article>
+      </div>
+    </section>
+    <section class="interests section" aria-labelledby="interests-heading"><div><span class="index">05 / OPERATING INTERESTS</span><h2 id="interests-heading">Operating interests.</h2></div><div class="topics"><span>VHF / UHF</span><span>DMR</span><span>Simplex</span><span>Repeaters</span><span>SDR</span><span>Digital modes</span><span>Antennas</span><span>RF</span><span>Shortwave</span></div></section>
     <section id="contact" class="contact section"><span class="index">06 / CONTACT</span><h2>73, Vincent<br><em>— N7VWL</em></h2><p>Find me on QRZ or GitHub.</p><a class="button" href="mailto:contact@n7vwl.com">contact@n7vwl.com <span aria-hidden="true">↗</span></a></section>
   </main>
   <footer><a class="footer-call" href="#">N7VWL<span>73, VINCENT.</span></a><div><a href="https://vincentlarkin.com" target="_blank" rel="noopener noreferrer">vincentlarkin.com ↗</a><a href="https://github.com/vincentlarkin/n7vwl.com" target="_blank" rel="noopener noreferrer">View source ↗</a><a href="/privacy.html">Privacy</a></div><span class="footer-location">NORTHWEST LOUISIANA<br>EM32 · USA</span></footer>

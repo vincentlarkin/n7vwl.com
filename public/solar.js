@@ -127,6 +127,55 @@ export function bandConditions({ sfi, kp, rLevel = 0 }) {
   ];
 }
 
+/* Tones say whether a reading is good, fair, or poor for radio: higher flux helps, higher Kp / A / NOAA scales hurt. */
+export function sfiTone(sfi) {
+  if (sfi === null || sfi === undefined) return null;
+  if (sfi >= 120) return 'good';
+  if (sfi >= 90) return 'fair';
+  return 'poor';
+}
+
+export function kpTone(kp) {
+  if (kp === null || kp === undefined) return null;
+  if (kp >= 5) return 'poor';
+  if (kp >= 4) return 'fair';
+  return 'good';
+}
+
+export function aTone(a) {
+  if (a === null || a === undefined) return null;
+  if (a >= 30) return 'poor';
+  if (a >= 8) return 'fair';
+  return 'good';
+}
+
+export function scaleTone(level) {
+  if (level === null || level === undefined) return null;
+  if (level >= 3) return 'poor';
+  if (level >= 1) return 'fair';
+  return 'good';
+}
+
+export function bandTone(status) {
+  return status === 'Good' ? 'good' : status === 'Fair' ? 'fair' : status === 'Poor' ? 'poor' : null;
+}
+
+/** One-word verdict across the band outlook (Good 2, Fair 1, Poor 0 points per band group). */
+export function overallOutlook(bands) {
+  if (!Array.isArray(bands) || !bands.length || bands.some((b) => !bandTone(b.status))) return null;
+  const score = bands.reduce((sum, b) => sum + (b.status === 'Good' ? 2 : b.status === 'Fair' ? 1 : 0), 0);
+  const max = bands.length * 2;
+  if (score >= max * 0.75) return 'Good';
+  if (score >= max * 0.25) return 'Fair';
+  return 'Poor';
+}
+
+/** 0–100 fill for the SFI and A-index meters. */
+export function meterPercent(value, min, max) {
+  if (value === null || value === undefined || !Number.isFinite(value)) return 0;
+  return Math.round(Math.min(1, Math.max(0, (value - min) / (max - min))) * 100);
+}
+
 export function isSolarStale(iso, now = Date.now()) {
   if (!iso) return false;
   const ms = Date.parse(iso);
